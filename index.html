@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy New Year 🎀</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body{
+  margin:0;
+  background: radial-gradient(circle at top,#ffd2f1,#ff9cdc,#ff6fcb);
+  overflow:hidden;
+  cursor:url('teddy.png') 10 10, auto;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Sparkles */
+.sparkle{
+  position:fixed;
+  width:8px;
+  height:8px;
+  background:white;
+  border-radius:50%;
+  box-shadow:0 0 8px white;
+  opacity:.9;
+  animation: float 6s linear infinite;
+}
+@keyframes float{
+  0%{transform:translateY(100vh) scale(1);}
+  100%{transform:translateY(-10vh) scale(.2); opacity:0;}
+}
+
+/* Monkeys */
+.monkey{
+  position:fixed;
+  width:90px;
+  animation:swing 2.8s infinite alternate ease-in-out;
+  filter: drop-shadow(0 0 10px white);
+}
+@keyframes swing{
+  0%{transform:rotate(-12deg);}
+  100%{transform:rotate(12deg);}
+}
+.top-left{top:10px; left:10px;}
+.top-right{top:10px; right:10px;}
+.bottom-left{bottom:10px; left:10px;}
+.bottom-right{bottom:10px; right:10px;}
+
+/* Banner */
+.banner{
+  text-align:center;
+  margin-top:35px;
+  font-size:45px;
+  font-weight:900;
+  color:white;
+  text-shadow:0 0 20px white;
+  animation: pop 1s ease-in-out infinite alternate;
+}
+@keyframes pop{
+  from{transform:scale(1);}
+  to{transform:scale(1.18);}
+}
+
+/* Balloons */
+.balloon{
+  position:fixed;
+  font-size:30px;
+  animation: balloonFloat 6s infinite linear;
+}
+@keyframes balloonFloat{
+  from{transform:translateY(100vh);}
+  to{transform:translateY(-120vh);}
+}
+
+/* Confetti */
+.confetti{
+  position:fixed;
+  width:8px;
+  height:14px;
+  border-radius:3px;
+  animation: fall 2s linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(100vh) rotate(360deg); opacity:0;}
+}
+
+/* Envelope */
+#envelopeContainer{
+  text-align:center;
+  margin-top:50px;
+}
+.envelope{
+  width:150px;
+  height:120px;
+  background:#ff8ed3;
+  margin:auto;
+  border-radius:20px;
+  box-shadow:0 0 30px white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:60px;
+  cursor:pointer;
+  animation:bounce 1.3s infinite alternate;
+}
+.openText{
+  color:white;
+  font-size:18px;
+}
+@keyframes bounce{
+  from{ transform:translateY(0) scale(1);}
+  to{ transform:translateY(-12px) scale(1.08);}
+}
+
+.opening{
+  animation: flip .7s forwards;
+}
+@keyframes flip{
+  from{transform:rotateY(0);}
+  to{transform:rotateY(180deg) scale(0); opacity:0;}
+}
+
+/* Letter */
+.hidden{display:none;}
+
+.letter-box{
+  background:white;
+  width:80%;
+  max-width:750px;
+  margin:auto;
+  margin-top:35px;
+  padding:25px;
+  border-radius:25px;
+  box-shadow:0 0 35px white;
+  text-align:center;
+  color:#ff2f9e;
+  animation: fadeIn 1s forwards;
+}
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(50px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* typing effect */
+.type{
+  display:inline-block;
+  white-space:pre-wrap;
+  overflow:hidden;
+  border-right:3px solid #ff3fa9;
+  animation: blink .7s infinite;
+}
+@keyframes blink{
+  0%{border-color:#ff3fa9;}
+  50%{border-color:transparent;}
+  100%{border-color:#ff3fa9;}
+}
+
+button{
+  background:#ff4abb;
+  border:none;
+  padding:12px 25px;
+  border-radius:30px;
+  color:white;
+  margin-top:25px;
+  font-size:18px;
+  box-shadow:0 0 15px white;
+}
+button:active{transform:scale(.9);}
+.note{color:#777;}
+
+</style>
+</head>
+
+<body>
+
+<!-- Monkeys -->
+<img src="monkey.png" class="monkey top-left">
+<img src="monkey.png" class="monkey top-right">
+<img src="monkey.png" class="monkey bottom-left">
+<img src="monkey.png" class="monkey bottom-right">
+
+<div class="banner">🎆 Happy New Year 🎆</div>
+
+<!-- Envelope -->
+<div id="envelopeContainer">
+  <div class="envelope">💌</div>
+  <p class="openText">Tap to open your magical letter ✨</p>
+</div>
+
+<!-- Letter -->
+<div id="letterContent" class="letter-box hidden">
+  <h2>Your Special New Year Letter 💖</h2>
+
+  <!-- YOU DON'T TYPE TEXT HERE -->
+  <p id="message" class="type"></p>
+
+  <h3>HAPPY NEW YEAR 🎆💕🎉</h3>
+  <div class="note">Tap anywhere for magic ✨</div>
+</div>
+
+<button onclick="blast()">Celebrate 🎉</button>
+
+<script>
+
+/* Sparkles */
+for(let i=0;i<25;i++){
+  let s=document.createElement("div");
+  s.className="sparkle";
+  s.style.left=Math.random()*100+"vw";
+  s.style.animationDuration=(3+Math.random()*6)+"s";
+  document.body.appendChild(s);
+}
+
+/* Balloons */
+const balloons=["🎈","🎀","💗","🎉","✨"];
+for(let i=0;i<10;i++){
+  let b=document.createElement("div");
+  b.className="balloon";
+  b.innerHTML=balloons[Math.floor(Math.random()*balloons.length)];
+  b.style.left=Math.random()*100+"vw";
+  b.style.animationDuration=(4+Math.random()*6)+"s";
+  document.body.appendChild(b);
+}
+
+/* Confetti */
+function blast(){
+  for(let i=0;i<90;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background="hsl("+Math.random()*360+",100%,70%)";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),2000);
+  }
+}
+
+/* Hearts */
+document.addEventListener("click",(e)=>{
+  let heart=document.createElement("div");
+  heart.innerHTML="💖";
+  heart.style.position="fixed";
+  heart.style.left=e.clientX+"px";
+  heart.style.top=e.clientY+"px";
+  heart.style.fontSize="28px";
+  heart.style.transition=".7s";
+  document.body.appendChild(heart);
+  setTimeout(()=>{
+    heart.style.opacity="0";
+    heart.style.transform="translateY(-50px)";
+  },50);
+  setTimeout(()=>heart.remove(),700);
+});
+
+/* TYPEWRITER TEXT — WRITE YOUR LETTER HERE */
+let text = `
+I hope this year brings you joy and complete freedom from all worries.
+    I wish you get success and have a complete comeback
+    from all the challenges and clear your way out.
+`;
+
+let index = 0;
+function typeWriter(){
+  if(index < text.length){
+    document.getElementById("message").innerHTML += text.charAt(index);
+    index++;
+    setTimeout(typeWriter, 40);
+  }
+}
+
+/* Envelope Opening */
+const envelope=document.querySelector(".envelope");
+const container=document.getElementById("envelopeContainer");
+const letter=document.getElementById("letterContent");
+
+envelope.onclick=()=>{
+  envelope.classList.add("opening");
+  setTimeout(()=>{
+    container.style.display="none";
+    letter.classList.remove("hidden");
+    blast();
+    typeWriter(); // start typing
+  },700);
+}
+
+</script>
+</body>
+</html>
